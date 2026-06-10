@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Aplikasi Pencari Kos Mahasiswa</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f3f4f6;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Simulasi Layar HP */
+        .app-container {
+            width: 100%;
+            max-width: 380px;
+            height: 750px;
+            background-color: var(--surface);
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #1f2937;
+        }
+
+        .slide {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .header {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        h1.main-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+            background-color: #fafafa;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            background-color: #fff;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .radio-group label, .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #eff6ff;
+        }
+
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+            border: 1px solid #ef4444;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            background-color: #fafafa;
+            transition: transform 0.1s;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .card .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .chat-bubble {
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            max-width: 85%;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .chat-bubble.user {
+            background-color: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-bubble.owner {
+            background-color: #e5e7eb;
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 16px;
+            padding: 8px 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 8px 0;
+        }
+
+        .status-waiting { background-color: #fef3c7; color: #92400e; }
+        .status-approved { background-color: #d1fae5; color: #065f46; }
+        .status-rejected { background-color: #fee2e2; color: #991b1b; }
+
+        .facility-list {
+            list-style: none;
+            margin: 12px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .facility-list li {
+            font-size: 0.85rem;
+            color: var(--text);
+            background: #f3f4f6;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .spacer {
+            flex: 1;
+        }
+        
+        .mt-4 { margin-top: 16px; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Slide 1: Beranda -->
+        <div id="slide-1" class="slide active">
+            <div class="spacer"></div>
+            <h1 class="main-title">KOSKU</h1>
+            <p class="subtitle">TEMUKAN KOS TERBAIK UNTUK<br>MAHASISWA<br><br>Cari kos berdasarkan lokasi, harga, dan fasilitas yang sesuai.</p>
+            <button class="btn btn-primary" onclick="showSlide('slide-2')">CARI KOS</button>
+            <button class="btn btn-secondary" onclick="showSlide('slide-8')">LOGIN</button>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- Slide 2: Pencarian Kos -->
+        <div id="slide-2" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-1')">← Kembali</button>
+                PENCARIAN KOS
+            </div>
+            <div class="form-group">
+                <label>Kampus</label>
+                <select>
+                    <option>Universitas Jambi</option>
+                    <option>UIN Sultan Thaha Saifuddin</option>
+                    <option>Politeknik Negeri Jambi</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Jenis Kos</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="jenis" value="putra"> Putra</label>
+                    <label><input type="radio" name="jenis" value="putri"> Putri</label>
+                    <label><input type="radio" name="jenis" value="campuran" checked> Campuran</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Harga</label>
+                <select>
+                    <option>Semua Harga</option>
+                    <option>< Rp 500.000</option>
+                    <option>Rp 500.000 - Rp 1.000.000</option>
+                    <option>> Rp 1.000.000</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Fasilitas</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox"> WiFi</label>
+                    <label><input type="checkbox"> AC</label>
+                    <label><input type="checkbox"> Kamar Mandi Dalam</label>
+                    <label><input type="checkbox"> Parkir</label>
+                </div>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" onclick="showSlide('slide-3')">CARI</button>
+        </div>
+
+        <!-- Slide 3: Daftar Kos -->
+        <div id="slide-3" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-2')">← Kembali</button>
+                DAFTAR KOS
+            </div>
+            
+            <div class="card">
+                <h3>Kost Valencia</h3>
+                <p>Campuran</p>
+                <div class="price">Rp375.000/Bulan</div>
+                <button class="btn btn-secondary" onclick="showSlide('slide-4')">DETAIL</button>
+            </div>
+
+            <div class="card">
+                <h3>EZ KOST Mendalo</h3>
+                <p>Putra / Putri</p>
+                <div class="price">Rp700.000–1.200.000</div>
+                <button class="btn btn-secondary" onclick="showSlide('slide-5')">DETAIL</button>
+            </div>
+
+            <div class="card">
+                <h3>Kost Ananda Mendalo</h3>
+                <p>Putri</p>
+                <div class="price">Rp600.000–1.000.000</div>
+                <button class="btn btn-secondary" onclick="showSlide('slide-5')">DETAIL</button>
+            </div>
+        </div>
+
+        <!-- Slide 4: Detail Kost Valencia -->
+        <div id="slide-4" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-3')">← Kembali</button>
+                DETAIL KOST VALENCIA
+            </div>
+            <div class="form-group">
+                <p><strong>Tipe :</strong> Campuran</p>
+                <p><strong>Harga :</strong> <span style="color:var(--primary); font-weight:700;">Rp375.000/Bulan</span></p>
+            </div>
+            <div class="form-group">
+                <label>Fasilitas :</label>
+                <ul class="facility-list">
+                    <li>✓ Kasur</li>
+                    <li>✓ Lemari</li>
+                    <li>✓ Meja Belajar</li>
+                    <li>✓ Kipas Angin</li>
+                    <li>✓ KM Dalam</li>
+                    <li>✓ Air & Listrik</li>
+                    <li>✓ Parkir</li>
+                    <li>✓ Security</li>
+                </ul>
+            </div>
+            <div class="form-group">
+                <label>Kontak :</label>
+                <p style="font-size: 1.1rem; font-weight: 600;">0821-7937-9559</p>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" onclick="showSlide('slide-6')">CHAT</button>
+            <button class="btn btn-primary" onclick="showSlide('slide-7')">BOOKING</button>
+            <button class="btn btn-secondary" onclick="showSlide('slide-9')">FAVORIT</button>
+        </div>
+
+        <!-- Slide 5: Detail Kos Lainnya -->
+        <div id="slide-5" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-3')">← Kembali</button>
+                DETAIL KOS
+            </div>
+            <div class="form-group">
+                <p><strong>Nama Kos :</strong> EZ KOST Mendalo</p>
+                <p><strong>Harga :</strong> <span style="color:var(--primary); font-weight:700;">Rp700.000–1.200.000</span></p>
+            </div>
+            <div class="form-group">
+                <label>Fasilitas :</label>
+                <ul class="facility-list" style="grid-template-columns: 1fr;">
+                    <li>✓ WiFi</li>
+                    <li>✓ Kamar Mandi Dalam</li>
+                    <li>✓ Parkir</li>
+                </ul>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" onclick="showSlide('slide-6')">CHAT</button>
+            <button class="btn btn-primary" onclick="showSlide('slide-7')">BOOKING</button>
+        </div>
+
+        <!-- Slide 6: Chat Pemilik -->
+        <div id="slide-6" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-4')">← Kembali</button>
+                CHAT PEMILIK
+            </div>
+            <div class="chat-container">
+                <div class="chat-bubble user">
+                    <strong>Mahasiswa :</strong><br>Halo Pak, apakah masih ada kamar?
+                </div>
+                <div class="chat-bubble owner">
+                    <strong>Pemilik :</strong><br>Ya, masih tersedia.
+                </div>
+            </div>
+            <div class="form-group" style="display: flex; gap: 8px; margin-bottom: 0;">
+                <input type="text" placeholder="Ketik Pesan..." style="flex: 1;">
+                <button class="btn btn-primary" style="width: auto; margin-top: 0;" onclick="alert('Pesan terkirim!')">KIRIM</button>
+            </div>
+        </div>
+
+        <!-- Slide 7: Booking Kamar -->
+        <div id="slide-7" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-4')">← Kembali</button>
+                BOOKING KAMAR
+            </div>
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="form-group">
+                <label>No HP</label>
+                <input type="text" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label>Tanggal Masuk</label>
+                <input type="date">
+            </div>
+            <div class="form-group">
+                <label>Durasi Sewa</label>
+                <select>
+                    <option>1 Bulan</option>
+                    <option>3 Bulan</option>
+                    <option>6 Bulan</option>
+                    <option>1 Tahun</option>
+                </select>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" onclick="showSlide('slide-10')">KONFIRMASI BOOKING</button>
+        </div>
+
+        <!-- Slide 8: Login -->
+        <div id="slide-8" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-1')">← Kembali</button>
+                LOGIN
+            </div>
+            <div class="spacer"></div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="contoh@email.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary" onclick="showSlide('slide-11')">MASUK</button>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- Slide 9: Favorit Saya -->
+        <div id="slide-9" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-1')">← Kembali</button>
+                FAVORIT SAYA
+            </div>
+            <div class="card">
+                <h3>♥ Kost Valencia</h3>
+                <button class="btn btn-secondary mt-4" onclick="showSlide('slide-4')">LIHAT DETAIL</button>
+                <button class="btn btn-danger mt-4">HAPUS</button>
+            </div>
+            <div class="card">
+                <h3>♥ Kost Green House</h3>
+                <button class="btn btn-secondary mt-4">LIHAT DETAIL</button>
+                <button class="btn btn-danger mt-4">HAPUS</button>
+            </div>
+            <div class="card">
+                <h3>♥ Kost Ananda</h3>
+                <button class="btn btn-secondary mt-4">LIHAT DETAIL</button>
+                <button class="btn btn-danger mt-4">HAPUS</button>
+            </div>
+        </div>
+
+        <!-- Slide 10: Status Booking -->
+        <div id="slide-10" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-1')">← Kembali</button>
+                STATUS BOOKING
+            </div>
+            <div class="card" style="text-align: center; padding: 32px 16px;">
+                <h3 style="margin-bottom: 8px;">Nama Kos :</h3>
+                <p style="font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-bottom: 32px;">Kost Valencia</p>
+                
+                <h3 style="margin-bottom: 8px;">Status :</h3>
+                <span class="status-badge status-waiting">🟡 Menunggu Konfirmasi</span>
+                
+                <div style="margin-top: 32px; color: var(--text-light); font-size: 0.85rem;">
+                    <p>Contoh status lain:</p>
+                    <span class="status-badge status-approved">🟢 Disetujui</span>
+                    <span class="status-badge status-rejected">🔴 Ditolak</span>
+                </div is>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-secondary" onclick="showSlide('slide-1')">KEMBALI KE BERANDA</button>
+        </div>
+
+        <!-- Slide 11: Dashboard Pemilik Kos -->
+        <div id="slide-11" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-1')">← Logout</button>
+                DASHBOARD PEMILIK
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" onclick="showSlide('slide-12')">+ TAMBAH KOS</button>
+            <button class="btn btn-secondary">KELOLA KOS</button>
+            <button class="btn btn-secondary">BOOKING MASUK</button>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- Slide 12: Tambah Kos -->
+        <div id="slide-12" class="slide">
+            <div class="header">
+                <button class="back-btn" onclick="showSlide('slide-11')">← Kembali</button>
+                TAMBAH KOS
+            </div>
+            <div class="form-group">
+                <label>Nama Kos</label>
+                <input type="text" placeholder="Contoh: Kost Valencia">
+            </div>
+            <div class="form-group">
+                <label>Jenis</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="jenis_tambah" value="putra"> Putra</label>
+                    <label><input type="radio" name="jenis_tambah" value="putri"> Putri</label>
+                    <label><input type="radio" name="jenis_tambah" value="campuran" checked> Campuran</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Harga</label>
+                <input type="text" placeholder="Rp ... /Bulan">
+            </div>
+            <div class="form-group">
+                <label>Fasilitas</label>
+                <textarea rows="3" placeholder="Pisahkan dengan koma (WiFi, AC, Parkir)"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Kontak</label>
+                <input type="text" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-primary" onclick="showSlide('slide-11'); alert('Data kos berhasil disimpan!')">SIMPAN</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Fungsi untuk berpindah antar slide
+        function showSlide(slideId) {
+            // Sembunyikan semua slide
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Tampilkan slide tujuan
+            const targetSlide = document.getElementById(slideId);
+            if (targetSlide) {
+                targetSlide.classList.add('active');
+                // Reset scroll ke atas setiap pindah halaman
+                targetSlide.scrollTop = 0;
+            }
+        }
+    </script>
+</body>
+</html>
